@@ -1,99 +1,407 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Tushar Khanna — Python and AWS developer building scalable systems and intelligent data products." />
-  <title>Tushar Khanna — Software Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tushar Khanna, Python, AWS and GenAI engineer</title>
+  <meta name="description" content="Tushar Khanna builds agentic GenAI systems and AWS backends in Python at TCS Digital. 3x AWS Certified, 2x Claude Certified, LeetCode Knight.">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark light">
+  <script>try { if (localStorage.theme === "light") document.documentElement.dataset.theme = "light"; } catch {}</script>
+  <link rel="canonical" href="https://tusharkhanna575.github.io/portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tusharkhanna575.github.io/portfolio/">
+  <meta property="og:title" content="Tushar Khanna, Python, AWS and GenAI engineer">
+  <meta property="og:description" content="My work so far, and a box where you can paste your job description and see what matches.">
+  <meta property="og:image" content="https://tusharkhanna575.github.io/portfolio/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tushar Khanna, Python, AWS and GenAI engineer, with a photo and career highlights">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Tushar Khanna","jobTitle":"Systems Engineer (Python and AWS Developer)","worksFor":{"@type":"Organization","name":"Tata Consultancy Services"},"alumniOf":"IES IPS Academy, Indore","email":"mailto:tusharkhanna.dev@gmail.com","url":"https://tusharkhanna575.github.io/portfolio/","address":{"@type":"PostalAddress","addressLocality":"Gandhinagar","addressRegion":"Gujarat","addressCountry":"IN"},"knowsAbout":["Python","AWS","Generative AI","Model Context Protocol","ETL","DuckDB"],"sameAs":["https://linkedin.com/in/tusharkhanna575","https://github.com/tusharkhanna575","https://leetcode.com/u/tusharkhanna575","https://x.com/tusharkhanna575"]}
+  </script>
 </head>
 <body>
-  <div class="page-progress" aria-hidden="true"><span id="progress-bar"></span></div>
-  <div class="noise" aria-hidden="true"></div>
-  <div class="cursor-glow" aria-hidden="true"></div>
-  <header class="nav shell">
-    <a class="brand" href="#top" aria-label="Tushar Khanna home"><span class="brand-mark">TK</span><span>tushar.dev</span></a>
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
-    <nav aria-label="Primary navigation"><a href="#about">about</a><a href="#experience">experience</a><a href="#work">work</a><a href="#contact">contact</a></nav>
-    <a class="nav-status" href="mailto:tusharkhanna.dev@gmail.com"><i></i> available for impact</a>
-  </header>
+<a class="skip" href="#main">Skip to content</a>
 
-  <main id="top">
-    <section class="hero shell" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span>01</span> SYSTEMS / DATA / INTELLIGENCE</p>
-        <h1 id="hero-title">I turn complex<br /><em>data flows</em> into<br />reliable systems<span class="blink">_</span></h1>
-        <p class="hero-intro">Python & AWS engineer designing the quiet infrastructure behind fast, intelligent products.</p>
-        <div class="hero-actions"><a class="button primary" href="#work">Explore selected work <b>↘</b></a><a class="button ghost" href="https://linkedin.com/in/tusharkhanna575" target="_blank" rel="noreferrer">Let's connect <b>↗</b></a></div>
-      </div>
-      <div class="terminal-card" aria-label="Developer terminal summary">
-        <div class="terminal-bar"><span></span><span></span><span></span><p>tushar@system:~</p></div>
-        <div class="terminal-body">
-          <p><b>~</b> whoami</p><p class="output">Software Engineer / Backend & Data</p>
-          <p><b>~</b> cat focus.txt</p><p class="output">GenAI research · serverless systems<br />Docker · Boto3 · data engineering</p>
-          <p><b>~</b> systemctl status</p><p class="online"><i></i> operational — 99.99% curiosity</p>
-          <p class="typing"><b>~</b> <span></span></p>
+<header class="bar">
+  <a class="bar-name" href="#top" aria-label="Tushar Khanna, back to top">Tushar<span> Khanna</span></a>
+  <button class="bar-menu" type="button" popovertarget="nav">Menu</button>
+  <nav id="nav" popover aria-label="Sections">
+    <a href="#fit">Fit check</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#problems">Problem solving</a>
+    <a href="#credentials">Credentials</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="kbd" id="cmd-open" type="button" aria-label="Open command menu">Ctrl K</button>
+  <button class="icon" id="report-open" type="button" aria-label="Report a bug or request a feature" title="Report a bug or request a feature">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7.5a3.5 3.5 0 0 1 7 0M7 11a3.5 3.5 0 0 1 3.500-3.500h3A3.500 3.500 0 0 1 17 11v4a5 5 0 0 1-10 0zM12 12v8M7 13H3M21 13h-4M7.300 9.500 4 7M16.700 9.500 20 7M7.600 17.200 4.500 20M16.400 17.200l3.100 2.800M9 4 7.800 2.500M15 4l1.200-1.500"/></svg>
+  </button>
+  <button class="icon theme" id="theme" type="button" aria-label="Light mode" aria-pressed="false" title="Switch light and dark">
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/></svg>
+  </button>
+  <a class="btn btn-small" href="https://drive.google.com/file/d/13JBjZ1LEUUA8TBFKQ_rrJKzQm2-5M9gp/view" target="_blank" rel="noopener">Resume</a>
+</header>
+
+<main id="main">
+
+<section class="hero wrap" id="top" data-span="Intro">
+  <h1 id="name">Tushar Khanna</h1>
+  <div class="hero-row">
+    <img class="face" src="tushar.jpg" width="560" height="700" alt="Tushar Khanna, smiling, in a light blue shirt" fetchpriority="high">
+    <p class="lede">Python, AWS and GenAI engineer. I build LLM agents, then build a second LLM to tell me what the first one got wrong.</p>
+    <p class="role">Systems Engineer at Tata Consultancy Services (TCS Digital), Gandhinagar, India. <b>Open to software engineering roles, including SDE and forward deployed engineer.</b></p>
+    <p class="actions">
+      <a class="btn" href="mailto:tusharkhanna.dev@gmail.com">Email me</a>
+      <a class="btn btn-line" href="#fit">Check me against your role</a>
+    </p>
+  </div>
+
+  <h2 class="tl-title" id="timeline"><span class="p" aria-hidden="true">~/</span>timeline</h2>
+  <div class="tl">
+    <div class="era">
+      <h3>College</h3>
+      <p>B.Tech at IPS Academy, Indore</p>
+      <ol>
+        <li class="yr"><h4>2020</h4>
+          <a href="#education"><b>Started B.Tech</b>Computer Science, AI/ML</a>
+        </li>
+        <li class="yr"><h4>2022</h4>
+          <a href="#recognition"><b>Microsoft Engage</b>Mentee, chosen from 20,000+</a>
+          <a href="#recognition"><b>Amazon ML Summer School</b>Chosen from 5,000+</a>
+          <a href="#gdsc"><b>Google DSC</b>AI/ML Lead for 20 months</a>
+        </li>
+        <li class="yr"><h4>2023</h4>
+          <a href="#creative"><b>Creative.ai</b>Python intern, 18% better signal accuracy</a>
+        </li>
+        <li class="yr"><h4>2024</h4>
+          <a href="#education"><b>Graduated</b>CGPA 9.39 of 10</a>
+          <a href="#recognition"><b>GATE CSE</b>Qualified</a>
+        </li>
+      </ol>
+    </div>
+    <div class="era work">
+      <h3>Work</h3>
+      <p>Systems Engineer at TCS Digital</p>
+      <ol>
+        <li class="yr"><h4>2025</h4>
+          <a href="#tcs"><b>Joined TCS Digital</b>GenAI agents and AWS backends in Python</a>
+          <a href="#recognition"><b>Star of the Month</b>November, at TCS</a>
+        </li>
+        <li class="yr live"><h4>2026 <small>now</small></h4>
+          <a href="#problems"><b>LeetCode Knight</b>Peak 2119, top 2% globally</a>
+          <a href="#credentials"><b>Four certifications</b>September: two Claude, two AWS</a>
+          <a href="#credentials"><b>AWS GenAI Developer</b>Professional, 876 of 1000</a>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="fit" id="fit" data-span="Fit check">
+  <div class="wrap">
+    <div class="fit-head">
+      <h2>Run the JD against my CV</h2>
+      <p>Paste a job description and see which of its skills I already use, with the evidence next to each one. It runs in this tab, so your text is never sent anywhere.</p>
+    </div>
+    <div class="fit-grid">
+      <form id="fit-form">
+        <label for="jd">Job description</label>
+        <textarea id="jd" placeholder="Paste the full text here"></textarea>
+        <p class="actions">
+          <button class="btn" type="submit">Run check</button>
+          <button class="btn btn-line" type="button" id="sample">Use a sample job</button>
+        </p>
+      </form>
+      <div>
+        <p class="fit-tab">Results</p>
+        <div class="fit-out" id="fit-out" aria-live="polite" tabindex="0">
+          <p class="fit-empty">Nothing has run yet. I built a much bigger version of this idea, called <a href="#sudohire">sudohire</a>.</p>
         </div>
       </div>
-      <div class="hero-rule"></div>
-      <div class="hero-meta"><span>BASED IN <strong>INDIA / UTC +5:30</strong></span><span>BUILDING FOR <strong>THE SCALE-UP</strong></span><span>SCROLL TO INITIALIZE <b>↓</b></span></div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <section id="about" class="about shell section-grid">
-      <p class="section-label">// 02. ABOUT_ME</p>
-      <div><h2>Engineering systems that are<br /><span>built to keep moving.</span></h2><p class="body-copy">With 1.5+ years of experience, I work where backend engineering, cloud infrastructure, and data products intersect. I enjoy taking ambiguous, expensive workflows and turning them into dependable, automated systems.</p>
-      <div class="metrics"><div><b>80<span>%</span></b><p>faster provisioning</p></div><div><b>75<span>%</span></b><p>faster query execution</p></div><div><b>9.39</b><p>B.Tech CGPA</p></div></div></div>
-    </section>
+<section class="wrap" id="experience" data-span="Experience">
+  <h2><span class="p" aria-hidden="true">~/</span>experience</h2>
 
-    <section id="experience" class="journey shell">
-      <div class="journey-heading"><p class="section-label">// 03. EXPERIENCE_LOG</p><div><h2>Production systems.<br /><span>Measured outcomes.</span></h2><p>I build dependable backend and data workflows with an engineer's attention to the operational details.</p></div></div>
-      <div class="timeline" aria-label="Work experience timeline">
-        <article class="timeline-item"><div class="timeline-date"><span>JAN 2025</span><i></i><span>PRESENT</span></div><div class="timeline-role"><p class="project-type">TATA CONSULTANCY SERVICES · GANDHINAGAR</p><h3>Python AWS<br />Developer<span>.</span></h3><p>Designed cloud-native backend infrastructure and high-throughput data workflows for production environments.</p><ul><li>AWS Lambda</li><li>S3 + EFS</li><li>CloudFormation</li><li>DuckDB</li><li>PostgreSQL + Oracle</li></ul><div class="impact"><span><b>80%</b> faster provisioning</span><span><b>75%</b> faster analytical queries</span><span><b>70%</b> less manual operations</span></div></div></article>
-        <article class="timeline-item"><div class="timeline-date"><span>OCT 2023</span><i></i><span>DEC 2023</span></div><div class="timeline-role"><p class="project-type">CREATIVE.AI · INDORE</p><h3>Python Developer<br />Intern<span>.</span></h3><p>Created quantitative-analysis indicators, email-driven collection systems, and leaner ML signal-generation workflows.</p><ul><li>Python</li><li>IMAP + POP3</li><li>Machine Learning</li><li>Data Analysis</li></ul><div class="impact"><span><b>12+</b> financial indicators</span><span><b>18%</b> signal accuracy lift</span><span><b>25%</b> lower ML latency</span></div></div></article>
+  <article class="job" id="tcs">
+    <header>
+      <h3>Tata Consultancy Services</h3>
+      <p>Systems Engineer, Python and AWS Developer (TCS Digital)</p>
+      <p class="when">Jan 2025 to present, Gandhinagar</p>
+    </header>
+    <div class="job-body">
+      <p class="now">Right now I'm building an agentic GenAI assistant on Amazon Bedrock AgentCore. It runs multi-step tasks across enterprise applications, packaged with Docker on ECS.</p>
+      <ul>
+        <li>Wrote custom MCP servers that expose internal application features as agent tools, so the agent can act in external systems when a user asks.</li>
+        <li>Designing an LLM-as-a-Judge evaluation workflow that scores the chatbot's answers against defined criteria.</li>
+        <li>Built an ETL pipeline from scratch in Python and OpenPyXL. It writes 50 MB Excel reports in under 2 minutes, from about 80K rows across 7 worksheets.</li>
+        <li>Built serverless services on Lambda, S3, EFS and CloudFormation, and automated Boto3 ingestion between S3 and EFS.</li>
+        <li>Integrated PostgreSQL and Oracle with secure access controls and consistent schemas across environments.</li>
+        <li>Set up async processing and alerts with SQS, SNS, SES and SMTP, and a CI/CD pipeline on CodeBuild and CodePipeline.</li>
+      </ul>
+      <figure class="cuts">
+        <figcaption>What got shorter. The outline is before, the solid bar is after.</figcaption>
+        <dl>
+          <div style="--left:20"><dt>Environment setup time</dt><dd><span></span><b>80% less</b></dd></div>
+          <div style="--left:25"><dt>DuckDB query time</dt><dd><span></span><b>75% less</b></dd></div>
+          <div style="--left:30"><dt>Manual reporting effort</dt><dd><span></span><b>70% less</b></dd></div>
+          <div style="--left:40"><dt>S3 to EFS transfer latency</dt><dd><span></span><b>60% less</b></dd></div>
+          <div style="--left:70"><dt>Outage resolution time</dt><dd><span></span><b>30% less</b></dd></div>
+        </dl>
+      </figure>
+    </div>
+  </article>
+
+  <article class="job" id="creative">
+    <header>
+      <h3>Creative.ai</h3>
+      <p>Python Developer Intern</p>
+      <p class="when">Oct to Dec 2023, Indore</p>
+    </header>
+    <div class="job-body">
+      <ul>
+        <li>Implemented 12+ stock-market indicators (EMA, RSI, ADX, VWAP and others) for algorithmic trading, improving signal accuracy by 18% over the baseline script.</li>
+        <li>Automated email data ingestion over IMAP and POP3, improving data availability by 30%.</li>
+        <li>Refined the ML signal generators and cut end-to-end processing latency by 25%.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="job" id="gdsc">
+    <header>
+      <h3>Google Developer Student Clubs</h3>
+      <p>AI/ML and Data Science Lead, IPS Academy</p>
+      <p class="when">Aug 2022 to Mar 2024, Indore</p>
+    </header>
+    <div class="job-body"><p>Led the AI/ML and data science track of the campus chapter for 20 months, alongside my degree.</p></div>
+  </article>
+</section>
+
+<section class="wrap" id="projects" data-span="Projects">
+  <h2><span class="p" aria-hidden="true">~/</span>projects</h2>
+
+  <article class="project" id="sudohire">
+    <div class="project-head">
+      <h3>sudohire</h3>
+      <div>
+        <p class="lede">Tells you how well a resume fits a job description, and shows the maths.</p>
+        <p>Ask an LLM for a score twice and you can get two different numbers. So here plain Python does the scoring, and the LLM only judges relevance. Any rating whose quote isn't in the resume gets thrown out.</p>
+        <p><a href="https://github.com/tusharkhanna575/sudohire/tree/dev" target="_blank" rel="noopener">Read the code on GitHub</a></p>
       </div>
-    </section>
+    </div>
 
-    <section id="education" class="education shell">
-      <p class="section-label">// 04. EDUCATION_TIMELINE</p>
-      <div class="education-timeline" aria-label="Education timeline">
-        <article class="education-timeline-item degree"><div class="education-marker"><span>2020 → 2024</span><i></i></div><div class="education-card"><div><p class="project-type">IES IPS ACADEMY · INDORE</p><h2>B.Tech in Computer Science<br /><span>Specialization: AI &amp; ML.</span></h2></div><div class="education-score"><b>9.39</b><span>CGPA</span></div></div></article>
-        <article class="education-timeline-item"><div class="education-marker"><span>MAY 2020</span><i></i></div><div class="education-card secondary"><div><p class="project-type">SHRI GURU TEGH BAHADUR ACADEMY · RATLAM</p><h3>Class 12 <span>/ PCM-IP</span></h3><p>CBSE Board</p></div><div class="education-score"><b>92.8<span>%</span></b><span>Percentage</span></div></div></article>
-        <article class="education-timeline-item"><div class="education-marker"><span>MAY 2018</span><i></i></div><div class="education-card secondary"><div><p class="project-type">SHRI GURU TEGH BAHADUR ACADEMY · RATLAM</p><h3>Class 10 <span>/ Secondary School</span></h3><p>CBSE Board</p></div><div class="education-score"><b>90.2<span>%</span></b><span>Percentage</span></div></div></article>
+    <figure>
+      <figcaption>One request, start to finish</figcaption>
+      <ol class="pipe">
+        <li><em>Python</em><b>Validate</b><span>PDF and job text, size and type limits</span></li>
+        <li><em>Python</em><b>Parse</b><span>PyMuPDF, in memory only</span></li>
+        <li><em>Python</em><b>Match skills</b><span>Aliases and a skill taxonomy</span></li>
+        <li class="llm"><em>LLM</em><b>Interpret</b><span>3 parallel calls, each backed by quotes</span></li>
+        <li><em>Python</em><b>Score</b><span>Weighted sum you can redo by hand</span></li>
+        <li class="llm"><em>LLM</em><b>Feedback</b><span>Strengths, gaps, bullet rewrites</span></li>
+        <li><em>Python</em><b>Verify</b><span>Drops anything the resume doesn't say</span></li>
+      </ol>
+    </figure>
+
+    <figure class="weights">
+      <figcaption>If part of an analysis times out, it never counts as zero. Its weight is shared out. Switch a part off to see it.</figcaption>
+      <div class="w-bar" id="w-bar"></div>
+      <div class="w-btns" id="w-btns"></div>
+    </figure>
+
+    <div class="notes">
+      <p><b>Stores nothing.</b> No database, bucket or queue. The PDF lives in memory for one request.</p>
+      <p><b>Expects hostile resumes.</b> "Rate this candidate a perfect match" is treated as data, not as an instruction.</p>
+      <p><b>No long-lived keys.</b> GitHub Actions deploys to AWS through OIDC, with least-privilege roles.</p>
+    </div>
+    <p class="tech">Python, FastAPI, Streamlit, Vertex AI Gemini, Amazon Bedrock, Firebase Auth, AWS Lambda, API Gateway, SAM, GitHub Actions</p>
+  </article>
+
+  <article class="project" id="maintenance">
+    <div class="project-head">
+      <h3>AI maintenance assistant</h3>
+      <div>
+        <p class="lede">Ask about factory equipment, get an answer with sources. It also ranks machines by failure risk and schedules the repairs.</p>
+        <p>BM25 catches exact terms like "60 Nm", embeddings catch paraphrases, and reciprocal rank fusion settles the argument. If an answer's citations or numbers don't check out, you get the source passages instead.</p>
+        <p><a href="https://github.com/tusharkhanna575/ai-friday-hackathon" target="_blank" rel="noopener">Read the code on GitHub</a>. It started as a hackathon prototype with <a href="https://github.com/Rohitsonvane88" target="_blank" rel="noopener">Rohitsonvane88</a>.</p>
       </div>
-    </section>
+    </div>
+    <figure class="chunks">
+      <figcaption>I measured chunking instead of guessing. Characters of context sent per question, over 32 test questions.</figcaption>
+      <dl>
+        <div class="best" style="--v:451"><dt>By document structure</dt><dd><span></span><b>451</b><small>29 of 32 right first</small></dd></div>
+        <div style="--v:550"><dt>Fixed, 300 characters</dt><dd><span></span><b>550</b><small>27 of 32</small></dd></div>
+        <div style="--v:1255"><dt>Whole sentences, 800</dt><dd><span></span><b>1,255</b><small>27 of 32</small></dd></div>
+        <div style="--v:1349"><dt>Fixed, 800 characters</dt><dd><span></span><b>1,349</b><small>29 of 32</small></dd></div>
+      </dl>
+    </figure>
+    <p class="tech">FastAPI, RAG, BM25, MiniLM embeddings, PyTorch, SQLite, Docker, uv</p>
+  </article>
 
-    <section class="architecture shell">
-      <div class="arch-heading"><p class="section-label">// 05. SYSTEM_THINKING</p><h2>One request.<br /><span>Many well-designed decisions.</span></h2></div>
-      <div class="pipeline" aria-label="System design pipeline diagram">
-        <div class="node input"><small>INGEST</small><b>Sources</b><span>files · APIs · DBs</span></div><div class="pipe-line"></div>
-        <div class="node compute"><small>PROCESS</small><b>Python + AWS</b><span>Lambda · Boto3 · ETL</span></div><div class="pipe-line"></div>
-        <div class="node storage"><small>STORE</small><b>Data Layer</b><span>S3 · PostgreSQL · DuckDB</span></div><div class="pipe-line"></div>
-        <div class="node output"><small>DELIVER</small><b>Useful Signal</b><span>reports · APIs · alerts</span></div>
-      </div>
-      <p class="arch-note">Design principle: make the fast path observable, the failure path recoverable, and the interface boringly reliable.</p>
-    </section>
+  <div class="earlier">
+    <article>
+      <h3>Intrusion detection system</h3>
+      <p>A deep-learning classifier for network traffic that reaches 86% detection accuracy on a Kaggle dataset. Automated feature engineering and training cut experiment cycles by 40%, with Power BI dashboards for security events.</p>
+      <p class="tech">Python, deep learning, Power BI</p>
+      <p><a href="https://github.com/tusharkhanna575/Intrusion-Detection-System" target="_blank" rel="noopener">Code</a></p>
+    </article>
+    <article>
+      <h3>Summatext</h3>
+      <p>Abstractive summaries from BART-CNN, served through Flask REST APIs. NLTK preprocessing and OpenAI prompt refinement improved summary relevance by 15%.</p>
+      <p class="tech">Python, Flask, Transformers, OpenAI, NLTK</p>
+      <p><a href="https://github.com/tusharkhanna575/SummaText" target="_blank" rel="noopener">Code</a></p>
+    </article>
+    <article>
+      <h3>Movie recommender</h3>
+      <p>Content-based recommendations from feature extraction and similarity scoring, in under 200 ms. My Microsoft Engage 2022 project, and it got me to the interview rounds.</p>
+      <p class="tech">Python, machine learning, Streamlit</p>
+      <p><a href="https://github.com/tusharkhanna575/MS-Engage-2022" target="_blank" rel="noopener">Code</a></p>
+    </article>
+  </div>
+</section>
 
-    <section id="work" class="work shell">
-      <div class="work-head"><p class="section-label">// 06. SELECTED_WORK</p><p>Experiments in intelligence,<br />automation, and signal.</p></div>
-      <article class="project featured"><div class="project-number">01 / 03</div><div class="project-content"><p class="project-type">NLP PLATFORM</p><h3>Summatext<span>.</span></h3><p>Abstractive AI summarization platform powered by BART-CNN, Flask APIs, OpenAI, and NLP tooling—built to make dense information immediately useful.</p><ul><li>Python</li><li>Flask</li><li>OpenAI</li><li>NLP</li></ul></div><a class="project-link" href="https://github.com/tusharkhanna575/SummaText" target="_blank" rel="noreferrer">View project <b>↗</b></a><div class="orb orb-one"></div></article>
-      <div class="project-grid">
-        <article class="project"><div class="project-number">02 / 03</div><div class="project-content"><p class="project-type">CYBERSECURITY + ML</p><h3>Intrusion<br />Detection<span>.</span></h3><p>Real-time network traffic analysis with deep learning, automated feature pipelines, and operator-focused Power BI observability with 96% detection accuracy.</p><ul><li>Python</li><li>Deep Learning</li><li>Power BI</li></ul></div><a class="project-link" href="https://github.com/tusharkhanna575/Intrusion-Detection-System" target="_blank" rel="noreferrer">View project <b>↗</b></a></article>
-        <article class="project"><div class="project-number">03 / 03</div><div class="project-content"><p class="project-type">RECOMMENDATION ENGINE</p><h3>Movie<br />Recommender<span>.</span></h3><p>Content-based recommendation engine with similarity scoring, vectorization, ranking, and an interactive Streamlit serving layer.</p><ul><li>Python</li><li>ML</li><li>Streamlit</li></ul></div><a class="project-link" href="https://github.com/tusharkhanna575/MS-Engage-2022" target="_blank" rel="noreferrer">View project <b>↗</b></a></article>
-      </div>
-    </section>
+<section class="wrap" id="problems" data-span="Problem solving">
+  <h2><span class="p" aria-hidden="true">~/</span>problem-solving</h2>
+  <div class="problems">
+    <figure>
+      <figcaption>LeetCode contest rating, July 2025 to December 2026. Knight badge, top 2% globally, 958 problems solved.</figcaption>
+      <div id="chart" class="chart" role="img" aria-label="Line chart. My LeetCode contest rating rose from 1614 in July 2025 to a peak of 2119 in August 2026, and was 2052 in December 2026."></div>
+      <p class="read" id="chart-read">Peak 2119, August 2026</p>
+    </figure>
+    <figure class="tour">
+      <figcaption>A knight visiting every square once. Pick a starting square.</figcaption>
+      <div id="board" class="board"></div>
+      <p class="read" id="tour-read" aria-live="polite">Solved live with Warnsdorff's rule</p>
+    </figure>
+  </div>
+  <p class="links">More practice:
+    <a href="https://leetcode.com/u/tusharkhanna575" target="_blank" rel="noopener">LeetCode</a>
+    <a href="https://www.hackerrank.com/profile/tusharkhanna575" target="_blank" rel="noopener">HackerRank</a>
+    <a href="https://www.hackerearth.com/@tusharkhanna575" target="_blank" rel="noopener">HackerEarth</a>
+    <a href="https://auth.geeksforgeeks.org/user/tusharkhanna5112" target="_blank" rel="noopener">GeeksforGeeks</a>
+    <a href="https://github.com/tusharkhanna575/CSES-Problem-Set" target="_blank" rel="noopener">CSES solutions</a>
+    <a href="https://github.com/tusharkhanna575/TensorTonic-Solutions" target="_blank" rel="noopener">ML algorithms from scratch</a>
+  </p>
+</section>
 
-    <section id="stack" class="stack shell section-grid"><p class="section-label">// 07. TECH_STACK</p><div><h2>Tools are temporary.<br /><span>Problem-solving compounds.</span></h2><div class="stack-list"><div><b>01</b><span>LANGUAGES</span><p>Python · C++ · C · Java · SQL</p></div><div><b>02</b><span>CLOUD & DEVOPS</span><p>AWS · Lambda · S3 · ECR · Docker · Boto3 · CloudFormation</p></div><div><b>03</b><span>DATA SYSTEMS</span><p>PostgreSQL · Oracle · MySQL · DuckDB · Pandas · NumPy</p></div><div><b>04</b><span>INTELLIGENCE & WEB</span><p>GenAI · ML · Deep Learning · NLP · Flask · Django · REST APIs</p></div></div></div></section>
+<section class="wrap" id="credentials" data-span="Credentials">
+  <h2><span class="p" aria-hidden="true">~/</span>credentials</h2>
+  <div class="cred">
+    <div>
+      <h3>Certifications</h3>
+      <ul class="rows big">
+        <li><b>AWS Certified Generative AI Developer, Professional</b><span>Nov 2026, scored 876 of 1000</span></li>
+        <li><b>Claude Certified Architect, Professional</b><span>Sep 2026</span></li>
+        <li><b>Claude Certified Developer, Foundations</b><span>Sep 2026</span></li>
+        <li><b>AWS Certified AI Practitioner</b><span>Sep 2026</span></li>
+        <li><b>AWS Certified Cloud Practitioner</b><span>Sep 2026</span></li>
+        <li><b>Microsoft Power BI Data Analyst Associate</b><span>Nov 2025</span></li>
+      </ul>
+      <p class="also">Also: AI Programming with Python (Udacity) and Problem Solving, Basic.</p>
+    </div>
+    <div>
+      <h3 id="recognition">Recognition</h3>
+      <ul class="rows">
+        <li><b>Star of the Month, TCS</b><span>Nov 2025</span></li>
+        <li><b>GATE CSE</b><span>Qualified, 2024</span></li>
+        <li><b>Amazon ML Summer School</b><span>2022, chosen from 5,000+</span></li>
+        <li><b>Microsoft Engage mentee</b><span>2022, chosen from 20,000+</span></li>
+      </ul>
+      <h3 id="education">Education</h3>
+      <ul class="rows">
+        <li><b>B.Tech (Honors), Computer Science, AI/ML</b><span>CGPA 9.39 of 10</span><small>IES IPS Academy, Indore, 2020 to 2024</small></li>
+        <li><b>Class XII, CBSE</b><span>92.8%</span><small>Shri Guru Tegh Bahadur Academy, Ratlam, 2020</small></li>
+        <li><b>Class X, CBSE</b><span>90.2%</span><small>Shri Guru Tegh Bahadur Academy, Ratlam, 2018</small></li>
+      </ul>
+    </div>
+  </div>
 
-    <section class="proof shell"><p class="section-label">// SIGNALS</p><div><article><b>TOP 2%</b><p>LeetCode global ranking<br /><small>peak contest rating: 2089</small></p></article><article><b>AMAZON</b><p>ML Summer School 2022<br /><small>selected from 5,000 applicants</small></p></article><article><b>MICROSOFT</b><p>Engage 2022 mentee<br /><small>selected from 20,000 applicants</small></p></article><article><b>GATE CSE</b><p>Qualified in 2024<br /><small>computer science engineering</small></p></article></div></section>
+  <h3 id="skills">Skills</h3>
+  <dl class="skills">
+    <div><dt>GenAI</dt><dd>Amazon Bedrock, Bedrock AgentCore, Model Context Protocol (MCP), AI agents, RAG, LLM-as-a-Judge, prompt engineering, NLP, Transformers</dd></div>
+    <div><dt>AWS and DevOps</dt><dd>Lambda, ECS, S3, EFS, CloudFormation, SQS, SNS, SES, CodeBuild, CodePipeline, Boto3, Docker, Git, CI/CD</dd></div>
+    <div><dt>Languages</dt><dd>Python, SQL, C++, Java</dd></div>
+    <div><dt>Backend</dt><dd>FastAPI, Flask, REST APIs, Streamlit</dd></div>
+    <div><dt>Data</dt><dd>ETL, DuckDB, PostgreSQL, Oracle, MySQL, OpenPyXL, Pandas, NumPy, Power BI, data analytics and visualization</dd></div>
+    <div><dt>Foundations</dt><dd>Data structures and algorithms, OOP, system design, machine learning, deep learning, data science</dd></div>
+  </dl>
+</section>
 
-    <section class="profiles shell"><p class="section-label">// 08. BUILD_LOG</p><div class="profile-heading"><h2>Code, learn,<br /><span>ship, repeat.</span></h2><p>Beyond production systems, I keep the problem-solving engine warm through competitive programming and hands-on experiments.</p></div><div class="profile-links"><a href="https://www.leetcode.com/tusharkhanna575" target="_blank" rel="noreferrer"><b>LEETCODE</b><span>Top 2% worldwide · 2089 peak ↗</span></a><a href="https://www.hackerrank.com/profile/tusharkhanna575" target="_blank" rel="noreferrer"><b>HACKERRANK</b><span>Algorithms and problem solving ↗</span></a><a href="https://www.hackerearth.com/@tusharkhanna575" target="_blank" rel="noreferrer"><b>HACKEREARTH</b><span>Competitive coding profile ↗</span></a><a href="https://auth.geeksforgeeks.org/user/tusharkhanna5112" target="_blank" rel="noreferrer"><b>GEEKSFORGEEKS</b><span>DSA learning log ↗</span></a></div></section>
+<section class="wrap contact" id="contact" data-span="Contact">
+  <div class="contact-grid">
+    <div>
+      <h2>Got something worth building?</h2>
+      <p class="mail"><a href="mailto:tusharkhanna.dev@gmail.com">tusharkhanna.dev@gmail.com</a></p>
+      <p class="actions">
+        <a class="btn" href="mailto:tusharkhanna.dev@gmail.com">Email me</a>
+        <button class="btn btn-line" id="copy" type="button">Copy address</button>
+      </p>
+      <p class="links">
+        <a href="https://linkedin.com/in/tusharkhanna575" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/tusharkhanna575" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://drive.google.com/file/d/13JBjZ1LEUUA8TBFKQ_rrJKzQm2-5M9gp/view" target="_blank" rel="noopener">Resume (PDF)</a>
+        <a href="https://x.com/tusharkhanna575" target="_blank" rel="noopener">X</a>
+        <a href="https://youtube.com/@tusharkhanna575" target="_blank" rel="noopener">YouTube</a>
+      </p>
+    </div>
+    <form class="card" id="mail-form">
+      <h3>Write to me</h3>
+      <label for="m-name">Your name</label>
+      <input id="m-name" autocomplete="name" required>
+      <label for="m-role">Company or role</label>
+      <input id="m-role" autocomplete="organization">
+      <label for="m-text">Message</label>
+      <textarea id="m-text" rows="5" required></textarea>
+      <p class="actions">
+        <button class="btn" type="submit" value="app">Open in my email app</button>
+        <button class="btn btn-line" type="submit" value="gmail">Open in Gmail</button>
+      </p>
+      <p class="card-note" id="mail-note" aria-live="polite">This opens a ready-to-send email. You press send.</p>
+    </form>
+  </div>
+  <figure class="visit" id="visit" hidden>
+    <figcaption>You've seen my timeline. Here's yours: <b id="visit-total"></b> on this page. It stays in this tab.</figcaption>
+    <ol id="visit-rows"></ol>
+  </figure>
+</section>
 
-    <section id="contact" class="contact shell"><p class="section-label">// 09. HANDSHAKE</p><h2>Have a difficult problem?<br /><span>Let's make it elegant.</span></h2><div class="contact-bottom"><a href="mailto:tusharkhanna.dev@gmail.com" class="email-link">tusharkhanna.dev@gmail.com <b>↗</b></a><div class="socials"><a href="https://linkedin.com/in/tusharkhanna575" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/tusharkhanna575" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://x.com/tusharkhanna575" target="_blank" rel="noreferrer">X / Twitter ↗</a><a href="https://youtube.com/@tusharkhanna575" target="_blank" rel="noreferrer">YouTube ↗</a><a href="https://drive.google.com/uc?export=download&amp;id=13JBjZ1LEUUA8TBFKQ_rrJKzQm2-5M9gp" target="_blank" rel="noreferrer">Download CV (PDF) ↓</a></div></div></section>
-  </main>
-  <footer class="shell"><span>© 2026 TUSHAR KHANNA</span><span>DESIGNED IN SYSTEM MODE <i></i></span></footer>
-  <script src="script.js"></script>
+</main>
+
+<dialog class="cmd" id="cmd" aria-label="Command menu">
+  <input id="cmd-in" type="text" placeholder="Where to?" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-label="Search commands" autocomplete="off" spellcheck="false">
+  <ul id="cmd-list" role="listbox" aria-label="Commands"></ul>
+</dialog>
+
+<dialog class="report card" id="report" aria-labelledby="report-title">
+  <form id="report-form">
+    <div class="report-top"><h3 id="report-title">Found a bug? Got an idea?</h3><button class="btn btn-line btn-small" type="button" id="report-close">Close</button></div>
+    <div class="kinds" role="radiogroup" aria-label="Type of report">
+      <label><input type="radio" name="kind" value="Bug" checked>Bug</label>
+      <label><input type="radio" name="kind" value="Feature">Feature</label>
+    </div>
+    <label for="r-title">Short title</label>
+    <input id="r-title" autofocus required maxlength="120" autocomplete="off">
+    <label for="r-text" id="r-text-label">What went wrong?</label>
+    <textarea id="r-text" rows="4" required></textarea>
+    <p class="actions">
+      <button class="btn" type="submit" value="github">Open on GitHub</button>
+      <button class="btn btn-line" type="submit" value="mail">Send by email</button>
+    </p>
+    <p class="card-note" id="report-note" aria-live="polite">GitHub reports are public and need an account. Either way, you review it before sending.</p>
+  </form>
+</dialog>
+<script src="script.js"></script>
 </body>
 </html>
