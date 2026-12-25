@@ -280,37 +280,22 @@ nav.addEventListener('click', (e) => { if (e.target.closest('a, button') && nav.
   sync();
 }
 
-/* ---------- cursor: a soft light follows it and the word under it is marked ---------- */
+/* ---------- cursor: a soft light follows it behind the page ---------- */
 if (matchMedia('(hover: hover)').matches) {
   const root = document.documentElement;
-  const mark = window.Highlight && CSS.highlights ? new Highlight() : null;
-  if (mark) CSS.highlights.set('cursor', mark);
-  const wordAt = (x, y) => {
-    let node, at;
-    if (document.caretPositionFromPoint) { const p = document.caretPositionFromPoint(x, y); node = p?.offsetNode; at = p?.offset; }
-    else if (document.caretRangeFromPoint) { const p = document.caretRangeFromPoint(x, y); node = p?.startContainer; at = p?.startOffset; }
-    if (node?.nodeType !== 3 || node.parentElement.closest('button, .btn, .bar, h1, svg, textarea, input, .w-bar')) return null;
-    const t = node.data;
-    let a = at, b = at;
-    while (a > 0 && /\S/.test(t[a - 1])) a--;
-    while (b < t.length && /\S/.test(t[b])) b++;
-    if (a === b) return null;
-    const r = document.createRange();
-    r.setStart(node, a); r.setEnd(node, b);
-    // the browser returns the nearest text, so check the cursor is really on it
-    return [...r.getClientRects()].some((c) => x >= c.left - 2 && x <= c.right + 2 && y >= c.top && y <= c.bottom) ? r : null;
-  };
   let x = 0, y = 0, queued = false;
-  const paint = () => {
-    queued = false;
-    document.body.style.setProperty('--mx', `${x}px`); document.body.style.setProperty('--my', `${y}px`);
-    root.classList.add('lit');
-    if (mark) { mark.clear(); const r = wordAt(x, y); if (r) mark.add(r); }
-  };
-  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
-  addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; x = e.clientX; y = e.clientY; ask(); });
-  addEventListener('scroll', () => { if (root.classList.contains('lit')) ask(); }, { passive: true });
-  root.addEventListener('pointerleave', () => { root.classList.remove('lit'); mark?.clear(); });
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    x = e.clientX; y = e.clientY;
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      document.body.style.setProperty('--mx', `${x}px`); document.body.style.setProperty('--my', `${y}px`);
+      root.classList.add('lit');
+    });
+  });
+  root.addEventListener('pointerleave', () => root.classList.remove('lit'));
 }
 
 /* ---------- report a bug or request a feature: a prefilled GitHub issue or email ---------- */

@@ -47,13 +47,12 @@ body::before {
     radial-gradient(46rem 32rem at 8% 62%, var(--glow2), transparent 70%),
     radial-gradient(40rem 26rem at 96% 98%, var(--glow), transparent 70%);
 }
-/* a light that follows the cursor, and a marker on the word under it */
+/* a light that follows the cursor */
 body::after {
   content: ""; position: fixed; left: 0; top: 0; width: 34rem; height: 34rem; margin: -17rem 0 0 -17rem; z-index: -1; pointer-events: none;
   background: radial-gradient(closest-side, var(--spot), transparent); opacity: 0; transition: opacity .3s; translate: var(--mx, 0) var(--my, 0);
 }
 .lit body::after { opacity: 1; }
-::highlight(cursor) { background-color: var(--gold); color: var(--bg); }
 .bar, .fit-grid, .project, .card, .cmd, .btn-line, .kbd, .w-btns button, .pipe li, .yr a, .bar nav:popover-open {
   background: var(--glass); border: 1px solid var(--edge); box-shadow: var(--shine), var(--drop);
 }
