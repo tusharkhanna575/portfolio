@@ -248,8 +248,23 @@ Nice to have: Kubernetes, Terraform, Redis.`;
 /* ---------- copy email, menu ---------- */
 $('#copy').addEventListener('click', async (e) => {
   const b = e.currentTarget;
-  try { await navigator.clipboard.writeText('tusharkhanna.dev@gmail.com'); b.textContent = 'Copied'; } catch { b.textContent = 'Press and hold to copy'; }
-  setTimeout(() => { b.textContent = 'Copy'; }, 2000);
+  try { await navigator.clipboard.writeText('tusharkhanna.dev@gmail.com'); b.textContent = 'Copied'; } catch { b.textContent = 'Select it to copy'; }
+  setTimeout(() => { b.textContent = 'Copy address'; }, 2000);
+});
+/* the site has no server, so the form hands a finished email to the visitor's own mail */
+$('#mail-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = $('#m-name').value.trim(), role = $('#m-role').value.trim(), text = $('#m-text').value.trim();
+  const to = 'tusharkhanna.dev@gmail.com';
+  const subject = encodeURIComponent(role ? `${role}, from ${name}` : `Hello from ${name}`);
+  const body = encodeURIComponent(`${text}\n\n${name}${role ? `\n${role}` : ''}`.replace(/\r?\n/g, '\r\n'));
+  if (e.submitter?.value === 'gmail') {
+    open(`https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`, '_blank', 'noopener');
+    $('#mail-note').textContent = 'Gmail should be open in a new tab. Press send there.';
+  } else {
+    location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    $('#mail-note').textContent = 'Your email app should be open. Press send there. If nothing opened, use Gmail instead.';
+  }
 });
 const nav = $('#nav');
 nav.addEventListener('click', (e) => { if (e.target.closest('a') && nav.matches(':popover-open')) nav.hidePopover(); });

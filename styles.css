@@ -64,9 +64,11 @@ main a.btn:hover, .btn:hover { background: var(--ink); border-color: var(--ink);
 h1 { font-size: min(14vw, 11.2rem); font-weight: 900; line-height: .98; letter-spacing: -.045em; margin-left: -.03em; }
 h1 .w { white-space: nowrap; }
 h1 i { font-style: normal; display: inline-block; font-variation-settings: "CASL" 1, "MONO" 0; will-change: font-variation-settings; }
-.hero-row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1.5rem 4rem; margin: 1.3rem 0 2rem; align-items: start; }
+.hero-row { display: grid; grid-template: "face lede role" auto "face lede acts" 1fr / 10.5rem 1.1fr 1fr; gap: .9rem 2.5rem; margin: 1.3rem 0 2rem; align-items: start; }
+.face { grid-area: face; display: block; width: 100%; height: auto; border-radius: 12px; }
+.hero-row .lede { grid-area: lede; } .role { grid-area: role; color: var(--dim); } .hero-row .actions { grid-area: acts; }
+.role b { color: var(--ink); font-weight: 600; }
 .lede { font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.4; }
-.hero-side p:first-child { color: var(--dim); margin-bottom: .9rem; }
 
 /* trace */
 .trace { position: relative; }
@@ -200,7 +202,13 @@ h1 i { font-style: normal; display: inline-block; font-variation-settings: "CASL
 
 /* contact */
 .contact { padding-bottom: 5rem; }
-.mail { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; margin-top: 1.4rem; font-size: clamp(1.15rem, 3.4vw, 2.2rem); font-weight: 600; }
+.contact-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem 4rem; align-items: start; }
+.mail { margin: 1.4rem 0 1.2rem; font-size: clamp(1.15rem, 2.6vw, 1.7rem); font-weight: 600; }
+.card { background: var(--raise); border-radius: 16px; padding: clamp(1.3rem, 3vw, 2.2rem); }
+.card label { display: block; font-weight: 600; margin: 1rem 0 .3rem; }
+.card input, .card textarea { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1.5px solid #5c8078; border-radius: 8px; padding: .6rem .9rem; min-height: 2.9rem; }
+.card textarea { resize: vertical; display: block; margin-bottom: 1.1rem; }
+.card-note { margin-top: .9rem; color: var(--dim); }
 .visit { margin-top: 4.5rem; }
 .visit .vrow > span { position: relative; height: 1.2rem; }
 .visit .vrow i { position: absolute; inset-block: 0; min-width: 3px; border-radius: 3px; background: var(--pink); }
@@ -215,19 +223,21 @@ h1 i { font-style: normal; display: inline-block; font-variation-settings: "CASL
   .axis, .trace li a, .trace .vrow { --label: 15.5rem; }
   .trace b { font-size: .95rem; }
   .job { grid-template-columns: 1fr; }
-  .fit-grid, .problems, .cred, .project-head { grid-template-columns: 1fr; }
+  .fit-grid, .problems, .cred, .project-head, .contact-grid { grid-template-columns: 1fr; }
   .problems figcaption { min-height: 0; }
   .fit-out { min-height: 0; max-height: none; }
   .pipe { grid-template-columns: 1fr; }
   .pipe li { display: grid; grid-template-columns: 9rem 1fr; gap: .8rem; align-items: baseline; }
   .pipe b { margin: 0; }
   .pipe li:first-child { border-radius: 8px 8px 0 0; } .pipe li:last-child { border-radius: 0 0 8px 8px; }
+  .hero-row { grid-template: "face lede" auto "face role" auto "face acts" 1fr / 11rem 1fr; gap: .9rem 1.8rem; }
   .earlier, .notes { grid-template-columns: 1fr; }
 }
 @media (max-width: 42rem) {
   h1 { font-size: 23vw; line-height: .9; }
   h1 .w { display: block; }
-  .hero-row { grid-template-columns: 1fr; }
+  .hero-row { grid-template: "lede lede" auto "face role" auto "acts acts" auto / 7rem 1fr; gap: 1.1rem; }
+  .role { font-size: 1rem; line-height: 1.45; }
   .axis { margin-left: 0; }
   .axis i { padding-left: .25rem; }
   .trace li a, .trace .vrow { grid-template-columns: 1fr; padding: .35rem 0 .5rem; gap: .2rem; }
@@ -245,6 +255,6 @@ h1 i { font-style: normal; display: inline-block; font-variation-settings: "CASL
   *, ::before, ::after { animation: none !important; transition: none !important; }
 }
 @media print {
-  .bar, .fit, .tour, .visit, .weights { display: none; }
+  .bar, .fit, .card, .tour, .visit, .weights { display: none; }
   body { background: #fff; color: #000; --ink: #000; --dim: #333; --cream: #000; --raise: #fff; --line: #bbb; }
 }

@@ -48,14 +48,13 @@
 <section class="hero wrap" id="top" data-span="Intro">
   <h1 id="name">Tushar Khanna</h1>
   <div class="hero-row">
+    <img class="face" src="tushar.jpg" width="560" height="700" alt="Tushar Khanna, smiling, in a light blue shirt" fetchpriority="high">
     <p class="lede">Python, AWS and GenAI engineer. I build LLM agents, then build a second LLM to tell me what the first one got wrong.</p>
-    <div class="hero-side">
-      <p>Systems Engineer at Tata Consultancy Services (TCS Digital), Gandhinagar, India</p>
-      <p class="actions">
-        <a class="btn" href="mailto:tusharkhanna.dev@gmail.com">Email me</a>
-        <a class="btn btn-line" href="#fit">Check me against your role</a>
-      </p>
-    </div>
+    <p class="role">Systems Engineer at Tata Consultancy Services (TCS Digital), Gandhinagar, India. <b>Open to software engineering roles, including SDE and forward deployed engineer.</b></p>
+    <p class="actions">
+      <a class="btn" href="mailto:tusharkhanna.dev@gmail.com">Email me</a>
+      <a class="btn btn-line" href="#fit">Check me against your role</a>
+    </p>
   </div>
 
   <figure class="trace" id="trace">
@@ -218,7 +217,7 @@
   <div class="earlier">
     <article>
       <h3>Intrusion detection system</h3>
-      <p>A deep-learning classifier for network traffic that reaches 86% detection accuracy. Automated feature engineering and training cut experiment cycles by 40%, with Power BI dashboards for security events.</p>
+      <p>A deep-learning classifier for network traffic that reaches 86% detection accuracy on a Kaggle dataset. Automated feature engineering and training cut experiment cycles by 40%, with Power BI dashboards for security events.</p>
       <p class="tech">Python, deep learning, Power BI</p>
       <p><a href="https://github.com/tusharkhanna575/Intrusion-Detection-System" target="_blank" rel="noopener">Code</a></p>
     </article>
@@ -305,15 +304,37 @@
 </section>
 
 <section class="wrap contact" id="contact" data-span="Contact">
-  <h2>Got something worth building?</h2>
-  <p class="mail"><a href="mailto:tusharkhanna.dev@gmail.com">tusharkhanna.dev@gmail.com</a> <button class="btn btn-line btn-small" id="copy" type="button">Copy</button></p>
-  <p class="links">
-    <a href="https://linkedin.com/in/tusharkhanna575" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://github.com/tusharkhanna575" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://drive.google.com/file/d/13JBjZ1LEUUA8TBFKQ_rrJKzQm2-5M9gp/view" target="_blank" rel="noopener">Resume (PDF)</a>
-    <a href="https://x.com/tusharkhanna575" target="_blank" rel="noopener">X</a>
-    <a href="https://youtube.com/@tusharkhanna575" target="_blank" rel="noopener">YouTube</a>
-  </p>
+  <div class="contact-grid">
+    <div>
+      <h2>Got something worth building?</h2>
+      <p class="mail"><a href="mailto:tusharkhanna.dev@gmail.com">tusharkhanna.dev@gmail.com</a></p>
+      <p class="actions">
+        <a class="btn" href="mailto:tusharkhanna.dev@gmail.com">Email me</a>
+        <button class="btn btn-line" id="copy" type="button">Copy address</button>
+      </p>
+      <p class="links">
+        <a href="https://linkedin.com/in/tusharkhanna575" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/tusharkhanna575" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://drive.google.com/file/d/13JBjZ1LEUUA8TBFKQ_rrJKzQm2-5M9gp/view" target="_blank" rel="noopener">Resume (PDF)</a>
+        <a href="https://x.com/tusharkhanna575" target="_blank" rel="noopener">X</a>
+        <a href="https://youtube.com/@tusharkhanna575" target="_blank" rel="noopener">YouTube</a>
+      </p>
+    </div>
+    <form class="card" id="mail-form">
+      <h3>Write to me</h3>
+      <label for="m-name">Your name</label>
+      <input id="m-name" autocomplete="name" required>
+      <label for="m-role">Company or role</label>
+      <input id="m-role" autocomplete="organization">
+      <label for="m-text">Message</label>
+      <textarea id="m-text" rows="5" required></textarea>
+      <p class="actions">
+        <button class="btn" type="submit" value="app">Open in my email app</button>
+        <button class="btn btn-line" type="submit" value="gmail">Open in Gmail</button>
+      </p>
+      <p class="card-note" id="mail-note" aria-live="polite">This opens a ready-to-send email. You press send.</p>
+    </form>
+  </div>
   <figure class="trace visit" id="visit" hidden>
     <figcaption>You've read my trace. Here's yours: <b id="visit-total"></b> on this page. It stays in this tab.</figcaption>
     <ol id="visit-rows"></ol>
