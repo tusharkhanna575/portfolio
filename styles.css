@@ -99,15 +99,15 @@ main a.btn-line:hover, .btn-line:hover { background: var(--press); color: var(--
 }
 .bar-name { font-weight: 800; text-decoration: none; margin-right: auto; }
 .bar nav { display: flex; gap: 1.4rem; position: static; border: 0; padding: 0; margin: 0; background: none; color: inherit; width: auto; }
-.bar nav a, .nav-btn { text-decoration: none; color: color-mix(in srgb, var(--ink) 82%, transparent); }
-.nav-btn { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; text-underline-offset: .22em; }
-.nav-btn:hover, .bar nav a:hover, .bar nav a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); }
+.bar nav a { text-decoration: none; color: color-mix(in srgb, var(--ink) 82%, transparent); }
+.bar nav a:hover, .bar nav a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); }
 .bar-menu { display: none; font: inherit; color: inherit; background: none; border: 0; min-height: 2.75rem; padding: 0 .4rem; cursor: pointer; }
-.theme { width: 2.4rem; height: 2.4rem; flex: none; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
-.theme:hover { background: color-mix(in srgb, var(--ink) 14%, transparent); }
-.theme svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon { width: 2.4rem; height: 2.4rem; flex: none; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.icon:hover { background: color-mix(in srgb, var(--ink) 14%, transparent); }
+.icon svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .theme .moon, [data-theme=light] .theme .sun { display: none; } [data-theme=light] .theme .moon { display: block; }
 .bar { gap: 1.1rem; }
+.icon + .icon { margin-left: -.8rem; }
 
 /* hero */
 .hero { padding-top: clamp(1.5rem, 3vw, 2.4rem); }
@@ -290,7 +290,7 @@ main .yr a:hover { border-color: var(--c); color: var(--dim); translate: 0 -2px;
   .bar-menu { display: block; }
   .bar nav { display: none; }
   .bar nav:popover-open { display: grid; gap: 0; position: fixed; inset: 5rem .8rem auto auto; min-width: 14rem; border-radius: 22px; padding: .4rem 1.2rem; }
-  .bar nav a, .nav-btn { padding: .7rem 0; color: var(--ink); }
+  .bar nav a { padding: .7rem 0; color: var(--ink); }
 }
 @media (max-width: 62rem) {
   .job { grid-template-columns: 1fr; }
@@ -322,7 +322,7 @@ main .yr a:hover { border-color: var(--c); color: var(--dim); translate: 0 -2px;
   h1 .w { display: block; }
   .hero-row { grid-template: "lede lede" auto "face role" auto "acts acts" auto / 7rem 1fr; gap: 1.1rem; }
   .role { font-size: 1rem; line-height: 1.45; }
-  .bar { gap: .5rem; padding-left: 1.1rem; } .bar-name span { display: none; }
+  .bar { gap: .5rem; padding-left: 1.1rem; } .bar-name span { display: none; } .icon + .icon { margin-left: -.4rem; }
   .yr { grid-template-columns: 1fr; } .yr a { grid-column: 1; } .yr h4 small { display: inline; margin-left: .3rem; }
   .vrow { grid-template-columns: 1fr; padding: .35rem 0 .5rem; gap: .2rem; }
   .cuts dl > div, .chunks dl > div { grid-template-columns: 1fr; gap: .15rem; margin-bottom: .9rem; }
@@ -331,6 +331,9 @@ main .yr a:hover { border-color: var(--c); color: var(--dim); translate: 0 -2px;
   .chunks dd span { width: calc(var(--v) / 1349 * (100% - 8.6rem)); }
   .chunks dd { gap: .5rem; }
   .skills > div { grid-template-columns: 1fr; }
+}
+@media (max-width: 23rem) {
+  .bar { gap: .3rem; } .icon { width: 2.2rem; } .bar-menu { padding: 0; } .bar .btn { padding-inline: .7rem; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .bar, .cmd, .bar nav:popover-open { background: var(--raise); -webkit-backdrop-filter: none; backdrop-filter: none; }

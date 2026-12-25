@@ -262,7 +262,7 @@ $('#mail-form').addEventListener('submit', (e) => {
   }
 });
 const nav = $('#nav');
-nav.addEventListener('click', (e) => { if (e.target.closest('a, button') && nav.matches(':popover-open')) nav.hidePopover(); });
+nav.addEventListener('click', (e) => { if (e.target.closest('a') && nav.matches(':popover-open')) nav.hidePopover(); });
 
 /* ---------- light and dark: dark unless the visitor picked light before ---------- */
 {
