@@ -6,7 +6,8 @@
   <title>Tushar Khanna, Python, AWS and GenAI engineer</title>
   <meta name="description" content="Tushar Khanna builds agentic GenAI systems and AWS backends in Python at TCS Digital. 3x AWS Certified, 2x Claude Certified, LeetCode Knight.">
   <meta name="theme-color" content="#000000">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
+  <script>try { if (localStorage.theme === "light") document.documentElement.dataset.theme = "light"; } catch {}</script>
   <link rel="canonical" href="https://tusharkhanna575.github.io/portfolio/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tusharkhanna575.github.io/portfolio/">
@@ -30,7 +31,7 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="bar">
-  <a class="bar-name" href="#top">Tushar Khanna</a>
+  <a class="bar-name" href="#top" aria-label="Tushar Khanna, back to top">Tushar<span> Khanna</span></a>
   <button class="bar-menu" type="button" popovertarget="nav">Menu</button>
   <nav id="nav" popover aria-label="Sections">
     <a href="#fit">Fit check</a>
@@ -39,8 +40,13 @@
     <a href="#problems">Problem solving</a>
     <a href="#credentials">Credentials</a>
     <a href="#contact">Contact</a>
+    <button class="nav-btn" id="report-open" type="button">Report</button>
   </nav>
   <button class="kbd" id="cmd-open" type="button" aria-label="Open command menu">Ctrl K</button>
+  <button class="theme" id="theme" type="button" aria-label="Light mode" aria-pressed="false" title="Switch light and dark">
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/></svg>
+  </button>
   <a class="btn btn-small" href="https://drive.google.com/file/d/13JBjZ1LEUUA8TBFKQ_rrJKzQm2-5M9gp/view" target="_blank" rel="noopener">Resume</a>
 </header>
 
@@ -59,18 +65,44 @@
   </div>
 
   <h2 class="tl-title" id="timeline"><span class="p" aria-hidden="true">~/</span>timeline</h2>
-  <ol class="tl">
-    <li class="big work live"><a href="#tcs"><time>Jan 2025 to now</time><i></i><span><b>TCS Digital, Systems Engineer</b> Building GenAI agents and AWS backends in Python</span></a></li>
-    <li class="work"><a href="#credentials"><time>Nov 2026</time><i></i><span><b>AWS Generative AI Developer, Professional</b> Scored 876 of 1000</span></a></li>
-    <li class="work"><a href="#credentials"><time>Sep 2026</time><i></i><span><b>Four certifications in one month</b> Two from Claude, two from AWS</span></a></li>
-    <li class="work"><a href="#problems"><time>Aug 2026</time><i></i><span><b>LeetCode Knight, peak rating 2119</b> Top 2% globally</span></a></li>
-    <li class="work"><a href="#recognition"><time>Nov 2025</time><i></i><span><b>Star of the Month at TCS</b> Also certified in Power BI</span></a></li>
-    <li class="big edu"><a href="#education"><time>2020 to 2024</time><i></i><span><b>B.Tech, Computer Science (AI/ML)</b> IPS Academy, Indore, CGPA 9.39 of 10</span></a></li>
-    <li class="edu"><a href="#recognition"><time>2024</time><i></i><span><b>GATE CSE</b> Qualified</span></a></li>
-    <li class="edu"><a href="#creative"><time>Oct to Dec 2023</time><i></i><span><b>Creative.ai, Python intern</b> Trading indicators, 18% better signal accuracy</span></a></li>
-    <li class="edu"><a href="#gdsc"><time>2022 to 2024</time><i></i><span><b>Google DSC, AI/ML Lead</b> Led the campus track for 20 months</span></a></li>
-    <li class="edu"><a href="#recognition"><time>May 2022</time><i></i><span><b>Microsoft Engage mentee</b> Chosen from 20,000+</span></a></li>
-  </ol>
+  <div class="tl">
+    <div class="era">
+      <h3>College</h3>
+      <p>B.Tech at IPS Academy, Indore</p>
+      <ol>
+        <li class="yr"><h4>2020</h4>
+          <a href="#education"><b>Started B.Tech</b>Computer Science, AI/ML</a>
+        </li>
+        <li class="yr"><h4>2022</h4>
+          <a href="#recognition"><b>Microsoft Engage</b>Mentee, chosen from 20,000+</a>
+          <a href="#recognition"><b>Amazon ML Summer School</b>Chosen from 5,000+</a>
+          <a href="#gdsc"><b>Google DSC</b>AI/ML Lead for 20 months</a>
+        </li>
+        <li class="yr"><h4>2023</h4>
+          <a href="#creative"><b>Creative.ai</b>Python intern, 18% better signal accuracy</a>
+        </li>
+        <li class="yr"><h4>2024</h4>
+          <a href="#education"><b>Graduated</b>CGPA 9.39 of 10</a>
+          <a href="#recognition"><b>GATE CSE</b>Qualified</a>
+        </li>
+      </ol>
+    </div>
+    <div class="era work">
+      <h3>Work</h3>
+      <p>Systems Engineer at TCS Digital</p>
+      <ol>
+        <li class="yr"><h4>2025</h4>
+          <a href="#tcs"><b>Joined TCS Digital</b>GenAI agents and AWS backends in Python</a>
+          <a href="#recognition"><b>Star of the Month</b>November, at TCS</a>
+        </li>
+        <li class="yr live"><h4>2026 <small>now</small></h4>
+          <a href="#problems"><b>LeetCode Knight</b>Peak 2119, top 2% globally</a>
+          <a href="#credentials"><b>Four certifications</b>September: two Claude, two AWS</a>
+          <a href="#credentials"><b>AWS GenAI Developer</b>Professional, 876 of 1000</a>
+        </li>
+      </ol>
+    </div>
+  </div>
 </section>
 
 <section class="fit" id="fit" data-span="Fit check">
@@ -348,6 +380,25 @@
 <dialog class="cmd" id="cmd" aria-label="Command menu">
   <input id="cmd-in" type="text" placeholder="Where to?" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-label="Search commands" autocomplete="off" spellcheck="false">
   <ul id="cmd-list" role="listbox" aria-label="Commands"></ul>
+</dialog>
+
+<dialog class="report card" id="report" aria-labelledby="report-title">
+  <form id="report-form">
+    <div class="report-top"><h3 id="report-title">Found a bug? Got an idea?</h3><button class="btn btn-line btn-small" type="button" id="report-close">Close</button></div>
+    <div class="kinds" role="radiogroup" aria-label="Type of report">
+      <label><input type="radio" name="kind" value="Bug" checked>Bug</label>
+      <label><input type="radio" name="kind" value="Feature">Feature</label>
+    </div>
+    <label for="r-title">Short title</label>
+    <input id="r-title" autofocus required maxlength="120" autocomplete="off">
+    <label for="r-text" id="r-text-label">What went wrong?</label>
+    <textarea id="r-text" rows="4" required></textarea>
+    <p class="actions">
+      <button class="btn" type="submit" value="github">Open on GitHub</button>
+      <button class="btn btn-line" type="submit" value="mail">Send by email</button>
+    </p>
+    <p class="card-note" id="report-note" aria-live="polite">GitHub reports are public and need an account. Either way, you review it before sending.</p>
+  </form>
 </dialog>
 <script src="script.js"></script>
 </body>
