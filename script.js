@@ -6,17 +6,6 @@ const el = (tag, props = {}, ...kids) => {
   return n;
 };
 
-/* ---------- career trace: keep "now" at the right edge ---------- */
-{
-  const d = new Date();
-  const now = Math.max(74, (d.getFullYear() - 2020) * 12 + d.getMonth() - 10 + d.getDate() / 31);
-  document.documentElement.style.setProperty('--total', now.toFixed(2));
-  document.querySelectorAll('.trace .live').forEach((a) => a.style.setProperty('--e', now.toFixed(2)));
-  const months = Math.max(24, (d.getFullYear() - 2025) * 12 + d.getMonth() + 1);
-  const y = Math.floor(months / 12), m = months % 12;
-  $('#tcs-len').textContent = `${y} yr${m ? ` ${m} mo` : ''}, still running`;
-}
-
 /* ---------- name: letters react to the pointer. Recursive keeps the
    same letter widths across weight, slant and casual, so nothing shifts ---------- */
 {
@@ -277,7 +266,7 @@ nav.addEventListener('click', (e) => { if (e.target.closest('a') && nav.matches(
   const go = (sel) => () => $(sel).scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
   const press = (sel) => () => $(sel).click();
   const cmds = [
-    ['cd ~/experience', go('#experience')], ['cd ~/projects', go('#projects')], ['cd ~/problem-solving', go('#problems')],
+    ['cd ~/timeline', go('#timeline')], ['cd ~/experience', go('#experience')], ['cd ~/projects', go('#projects')], ['cd ~/problem-solving', go('#problems')],
     ['cd ~/credentials', go('#credentials')], ['cd ~/skills', go('#skills')], ['cd ~/education', go('#education')],
     ['run fit-check --sample', () => { $('#sample').click(); go('#fit')(); }],
     ['open resume.pdf', press('.bar .btn')], ['open github', press('#contact a[href*="github.com"]')], ['open linkedin', press('#contact a[href*="linkedin.com"]')],
@@ -318,7 +307,7 @@ nav.addEventListener('click', (e) => { if (e.target.closest('a') && nav.matches(
   });
 }
 
-/* ---------- the visitor's own trace, kept in memory only ---------- */
+/* ---------- the visitor's own timeline, kept in memory only ---------- */
 {
   const secs = [...document.querySelectorAll('[data-span]')];
   const t0 = performance.now(), log = [];
