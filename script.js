@@ -32,13 +32,33 @@ const el = (tag, props = {}, ...kids) => {
         letters.forEach((l, i) => {
           const b = boxes[i];
           const near = Math.max(0, 1 - Math.hypot(e.clientX - b.x - b.width / 2, e.clientY - b.y - b.height / 2) / 260);
-          l.style.fontVariationSettings = `"CASL" ${1 - near}, "MONO" 1, "wght" ${900 - 600 * near}, "slnt" ${-15 * near}`;
+          l.style.fontVariationSettings = `"CASL" ${near}, "MONO" 0, "wght" ${800 - 450 * near}, "slnt" ${-15 * near}`;
           l.style.color = near > 0.05 ? `color-mix(in oklab, var(--gold) ${near * 100}%, var(--ink))` : '';
         });
       });
     });
     $('.hero').addEventListener('pointerleave', () => letters.forEach((l) => l.removeAttribute('style')));
   }
+}
+
+/* ---------- liquid glass: bend what scrolls under the bar's edges.
+   Only Chromium can run an SVG filter on a backdrop, others keep the plain blur ---------- */
+if (navigator.userAgentData && !matchMedia('(prefers-reduced-transparency: reduce)').matches) {
+  const bar = $('.bar');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.style.cssText = 'position:absolute;width:0;height:0';
+  document.body.append(svg);
+  let last = '';
+  new ResizeObserver(() => {
+    const w = bar.offsetWidth, h = bar.offsetHeight;
+    if (`${w}x${h}` === last) return;
+    last = `${w}x${h}`;
+    // red pushes sideways, blue pushes up and down, the grey middle leaves things alone
+    const map = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><linearGradient id="r"><stop stop-color="#000"/><stop offset="1" stop-color="#f00"/></linearGradient><linearGradient id="b" x2="0" y2="1"><stop stop-color="#000"/><stop offset="1" stop-color="#00f"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#r)"/><rect width="${w}" height="${h}" fill="url(#b)" style="mix-blend-mode:screen"/><rect x="9" y="9" width="${w - 18}" height="${h - 18}" rx="${h / 2 - 9}" fill="#800080" style="filter:blur(6px)"/></svg>`;
+    svg.innerHTML = `<filter id="lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,${encodeURIComponent(map)}" x="0" y="0" width="${w}" height="${h}" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="-70" xChannelSelector="R" yChannelSelector="B"/></filter>`;
+    bar.style.backdropFilter = 'blur(5px) url(#lens) blur(3px) saturate(1.7) brightness(.36)';
+  }).observe(bar);
 }
 
 /* ---------- fit check ---------- */
@@ -87,19 +107,6 @@ const HAVE = [
   ['Java', /\bjava\b/i, 'Listed in my languages.'],
   ['Testing', /\bpytest\b|unit test|automated test|\btdd\b/i, 'sudohire has unit, integration and contract tests with a coverage floor.'],
 ];
-const LACK = [
-  ['Kubernetes', /\bkubernetes\b|\bk8s\b|\beks\b/i], ['Terraform', /\bterraform\b/i], ['Azure', /\bazure\b/i],
-  ['JavaScript', /\bjavascript\b/i], ['React', /\bReact(\.?js)?\b/], ['Angular', /\bangular\b/i], ['Vue', /\bvue(\.?js)?\b/i], ['Next.js', /\bnext\.?js\b/i],
-  ['TypeScript', /\btypescript\b/i], ['Node.js', /\bnode(\.?js)\b/i],
-  ['Go', /\bgolang\b|\bGo\b(?=\s*[,/)]| or | and (Python|Java|Rust))/], ['Rust', /\bRust\b/], ['Scala', /\bscala\b/i],
-  ['Kotlin', /\bkotlin\b/i], ['.NET and C#', /\.net\b|\bc#/i], ['Ruby', /\bruby\b/i], ['PHP', /\bphp\b/i],
-  ['Django', /\bdjango\b/i], ['Spring Boot', /\bSpring( ?Boot)?\b/],
-  ['Kafka', /\bkafka\b/i], ['Spark', /\b(py)?spark\b/i], ['Airflow', /\bairflow\b/i], ['Hadoop', /\bhadoop\b/i],
-  ['Snowflake', /\bsnowflake\b/i], ['Databricks', /\bdatabricks\b/i], ['dbt', /\bdbt\b/], ['Redshift', /\bredshift\b/i], ['BigQuery', /\bbigquery\b/i],
-  ['MongoDB', /\bmongo(db)?\b/i], ['Redis', /\bredis\b/i], ['Elasticsearch', /\belastic ?search\b/i], ['DynamoDB', /\bdynamodb\b/i],
-  ['LangChain', /\blangchain\b/i], ['LangGraph', /\blanggraph\b/i], ['TensorFlow', /\btensorflow\b/i], ['MLflow', /\bmlflow\b/i],
-  ['GraphQL', /\bgraphql\b/i], ['Jenkins', /\bjenkins\b/i], ['Tableau', /\btableau\b/i], ['SageMaker', /\bsagemaker\b/i],
-];
 const SAMPLE = `Backend Engineer, GenAI Platform
 
 We're looking for an engineer to build LLM-powered services used across the company.
@@ -119,14 +126,13 @@ Nice to have: Kubernetes, Terraform, Redis.`;
     out.replaceChildren();
     if (!text) { out.append(el('p', { className: 'fit-empty', textContent: 'Paste a job description first, or use the sample.' })); jd.focus(); return; }
     const hit = HAVE.filter(([, re]) => re.test(text));
-    const gap = LACK.filter(([, re]) => re.test(text));
-    const n = hit.length + gap.length;
-    if (!n) { out.append(el('p', { className: 'fit-empty', textContent: "I didn't recognise any technical skills in that text. Try pasting the requirements section." })); return; }
+    const learn = el('p', { className: 'fit-learn' }, el('b', { textContent: "Something here I haven't used yet? I can learn it and upskill." }),
+      'I earned five certifications between September and November 2026.');
+    if (!hit.length) { out.append(el('p', { className: 'fit-empty', textContent: "I didn't find a direct skill match in that text. The requirements section usually works best." }), learn); return; }
     out.append(
-      el('p', { className: 'fit-sum' }, el('span', { className: 'ok', textContent: `${hit.length} passed` }), ', ',
-        el('span', { className: gap.length ? 'no' : '', textContent: `${gap.length} missing` }), `, of ${n} skills I recognised`),
-      el('ul', {}, ...hit.map(([name, , why]) => el('li', { className: 'ok' }, el('b', { textContent: name }), why)),
-        ...gap.map(([name]) => el('li', { className: 'no' }, el('b', { textContent: name }), 'Not on my resume.'))),
+      el('p', { className: 'fit-sum', textContent: `${hit.length} matching skill${hit.length === 1 ? '' : 's'}` }),
+      el('ul', {}, ...hit.map(([name, , why]) => el('li', {}, el('b', { textContent: name }), why))),
+      learn,
     );
     out.scrollTop = 0;
     if (innerWidth < 992) out.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
@@ -138,8 +144,8 @@ Nice to have: Kubernetes, Terraform, Redis.`;
 /* ---------- sudohire weights ---------- */
 {
   const parts = [
-    ['Required skills', 35, 'var(--gold)'], ['Experience', 25, 'var(--sky)'], ['Projects', 20, 'var(--mint)'],
-    ['Education', 10, 'var(--pink)'], ['Keywords', 10, 'var(--cream)'],
+    ['Required skills', 35, '#8cc8ff'], ['Experience', 25, '#d9edff'], ['Projects', 20, '#69a5da'],
+    ['Education', 10, '#ffffff'], ['Keywords', 10, '#a9b4c2'],
   ].map(([name, w, c]) => ({ name, w, on: true, bar: el('div'), btn: el('button', { type: 'button' }, el('i'), name), c }));
   const draw = () => {
     const sum = parts.reduce((s, p) => s + (p.on ? p.w : 0), 0);
@@ -174,7 +180,7 @@ Nice to have: Kubernetes, Terraform, Redis.`;
     const grid = [1600, 1800, 2000].map((r) => `<line x1="${L}" x2="${W}" y1="${y(r)}" y2="${y(r)}" stroke="#2a2a2e"/><text x="0" y="${y(r) + 5}">${r}</text>`).join('');
     const ticks = [['Jan 2026', Date.UTC(2026, 0) / 1e3], ['Jul 2026', Date.UTC(2026, 6) / 1e3]].map(([s, t]) => `<text x="${x(t)}" y="${h - 4}" text-anchor="middle">${s}</text>`).join('');
     const pts = H.map(([t, r]) => `${x(t).toFixed(1)},${y(r).toFixed(1)}`).join(' ');
-    box.innerHTML = `<svg viewBox="0 0 ${W} ${h}" aria-hidden="true">${grid}${ticks}<polyline points="${pts}" fill="none" stroke="#ff5cad" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle r="6" fill="#fafafa" stroke="#000" stroke-width="2"/></svg>`;
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${h}" aria-hidden="true">${grid}${ticks}<polyline points="${pts}" fill="none" stroke="#8cc8ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle r="6" fill="#fafafa" stroke="#000" stroke-width="2"/></svg>`;
     const dot = box.querySelector('circle');
     const fmt = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
     const mark = ([t, r], label) => { dot.setAttribute('cx', x(t)); dot.setAttribute('cy', y(r)); read.textContent = label || `${r} on ${fmt.format(t * 1000)}`; };
@@ -226,7 +232,7 @@ Nice to have: Kubernetes, Terraform, Redis.`;
       if (k) { const p = cells[path[k - 1]]; p.classList.remove('at'); p.textContent = k; }
       const c = cells[path[k]];
       c.style.setProperty('--p', k / 63);
-      c.classList.add('seen', 'at'); if (k > 38) c.classList.add('late');
+      c.classList.add('seen', 'at'); if (k > 24) c.classList.add('late');
       c.textContent = '♞';
       if (++k === 64) { clearInterval(timer); read.textContent = 'All 64 squares, no repeats'; }
     };
