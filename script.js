@@ -43,7 +43,7 @@ const el = (tag, props = {}, ...kids) => {
         letters.forEach((l, i) => {
           const b = boxes[i];
           const near = Math.max(0, 1 - Math.hypot(e.clientX - b.x - b.width / 2, e.clientY - b.y - b.height / 2) / 260);
-          l.style.fontVariationSettings = `"CASL" ${1 - near}, "MONO" 0, "wght" ${900 - 600 * near}, "slnt" ${-15 * near}`;
+          l.style.fontVariationSettings = `"CASL" ${1 - near}, "MONO" 1, "wght" ${900 - 600 * near}, "slnt" ${-15 * near}`;
           l.style.color = near > 0.05 ? `color-mix(in oklab, var(--gold) ${near * 100}%, var(--ink))` : '';
         });
       });
@@ -134,10 +134,11 @@ Nice to have: Kubernetes, Terraform, Redis.`;
     const n = hit.length + gap.length;
     if (!n) { out.append(el('p', { className: 'fit-empty', textContent: "I didn't recognise any technical skills in that text. Try pasting the requirements section." })); return; }
     out.append(
-      el('p', { className: 'fit-sum', textContent: `${hit.length} of the ${n} skills I recognised in this job ${n === 1 ? 'is' : 'are'} covered.` }),
-      el('ul', {}, ...hit.map(([name, , why]) => el('li', {}, el('b', { textContent: name }), why))),
+      el('p', { className: 'fit-sum' }, el('span', { className: 'ok', textContent: `${hit.length} passed` }), ', ',
+        el('span', { className: gap.length ? 'no' : '', textContent: `${gap.length} missing` }), `, of ${n} skills I recognised`),
+      el('ul', {}, ...hit.map(([name, , why]) => el('li', { className: 'ok' }, el('b', { textContent: name }), why)),
+        ...gap.map(([name]) => el('li', { className: 'no' }, el('b', { textContent: name }), 'Not on my resume.'))),
     );
-    if (gap.length) out.append(el('p', { className: 'fit-gap' }, el('b', { textContent: 'Not on my resume: ' }), gap.map((g) => g[0]).join(', ') + '.'));
     out.scrollTop = 0;
     if (innerWidth < 992) out.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
   };
@@ -181,10 +182,10 @@ Nice to have: Kubernetes, Terraform, Redis.`;
     const t0 = H[0][0], t1 = H.at(-1)[0];
     const x = (t) => L + ((t - t0) / (t1 - t0)) * (W - L - 8);
     const y = (r) => 10 + ((2150 - r) / 600) * (h - B - 10);
-    const grid = [1600, 1800, 2000].map((r) => `<line x1="${L}" x2="${W}" y1="${y(r)}" y2="${y(r)}" stroke="#31504b"/><text x="0" y="${y(r) + 5}">${r}</text>`).join('');
+    const grid = [1600, 1800, 2000].map((r) => `<line x1="${L}" x2="${W}" y1="${y(r)}" y2="${y(r)}" stroke="#2a2a2e"/><text x="0" y="${y(r) + 5}">${r}</text>`).join('');
     const ticks = [['Jan 2026', Date.UTC(2026, 0) / 1e3], ['Jul 2026', Date.UTC(2026, 6) / 1e3]].map(([s, t]) => `<text x="${x(t)}" y="${h - 4}" text-anchor="middle">${s}</text>`).join('');
     const pts = H.map(([t, r]) => `${x(t).toFixed(1)},${y(r).toFixed(1)}`).join(' ');
-    box.innerHTML = `<svg viewBox="0 0 ${W} ${h}" aria-hidden="true">${grid}${ticks}<polyline points="${pts}" fill="none" stroke="#ff93b5" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle r="6" fill="#f1f4e8" stroke="#0f1f1d" stroke-width="2"/></svg>`;
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${h}" aria-hidden="true">${grid}${ticks}<polyline points="${pts}" fill="none" stroke="#ff5cad" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle r="6" fill="#fafafa" stroke="#000" stroke-width="2"/></svg>`;
     const dot = box.querySelector('circle');
     const fmt = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
     const mark = ([t, r], label) => { dot.setAttribute('cx', x(t)); dot.setAttribute('cy', y(r)); read.textContent = label || `${r} on ${fmt.format(t * 1000)}`; };
@@ -236,7 +237,7 @@ Nice to have: Kubernetes, Terraform, Redis.`;
       if (k) { const p = cells[path[k - 1]]; p.classList.remove('at'); p.textContent = k; }
       const c = cells[path[k]];
       c.style.setProperty('--p', k / 63);
-      c.classList.add('seen', 'at'); if (k > 24) c.classList.add('late');
+      c.classList.add('seen', 'at'); if (k > 38) c.classList.add('late');
       c.textContent = '♞';
       if (++k === 64) { clearInterval(timer); read.textContent = 'All 64 squares, no repeats'; }
     };
@@ -268,6 +269,54 @@ $('#mail-form').addEventListener('submit', (e) => {
 });
 const nav = $('#nav');
 nav.addEventListener('click', (e) => { if (e.target.closest('a') && nav.matches(':popover-open')) nav.hidePopover(); });
+
+/* ---------- command menu: Ctrl K, Cmd K or / ---------- */
+{
+  const dlg = $('#cmd'), input = $('#cmd-in'), list = $('#cmd-list'), opener = $('#cmd-open');
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) opener.textContent = '⌘ K';
+  const go = (sel) => () => $(sel).scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+  const press = (sel) => () => $(sel).click();
+  const cmds = [
+    ['cd ~/experience', go('#experience')], ['cd ~/projects', go('#projects')], ['cd ~/problem-solving', go('#problems')],
+    ['cd ~/credentials', go('#credentials')], ['cd ~/skills', go('#skills')], ['cd ~/education', go('#education')],
+    ['run fit-check --sample', () => { $('#sample').click(); go('#fit')(); }],
+    ['open resume.pdf', press('.bar .btn')], ['open github', press('#contact a[href*="github.com"]')], ['open linkedin', press('#contact a[href*="linkedin.com"]')],
+    ['mail tushar', () => { go('#contact')(); $('#m-name').focus({ preventScroll: true }); }],
+    ['sudo hire tushar', () => { $('#m-text').value = "Permission granted. Let's talk."; go('#contact')(); $('#m-name').focus({ preventScroll: true }); }],
+  ];
+  let shown = [], at = 0;
+  const draw = () => {
+    const q = input.value.toLowerCase().trim();
+    shown = cmds.filter(([n]) => q.split(/\s+/).every((w) => n.includes(w)));
+    at = Math.max(0, Math.min(at, shown.length - 1));
+    list.replaceChildren(...shown.map(([n], i) => {
+      const li = el('li', { textContent: n, id: `cmd-${i}`, onclick: () => run(i), onpointermove: () => { if (at !== i) { at = i; mark(); } } });
+      li.setAttribute('role', 'option');
+      return li;
+    }));
+    if (!shown.length) list.append(el('li', { textContent: `command not found: ${q}` }));
+    mark();
+  };
+  const mark = () => {
+    if (!shown.length) { input.removeAttribute('aria-activedescendant'); return; }
+    [...list.children].forEach((li, i) => li.setAttribute('aria-selected', i === at));
+    input.setAttribute('aria-activedescendant', `cmd-${at}`);
+    list.children[at].scrollIntoView({ block: 'nearest' });
+  };
+  const run = (i) => { if (!shown[i]) return; const f = shown[i][1]; dlg.close(); f(); };
+  const show = () => { if (dlg.open) return; input.value = ''; at = 0; dlg.showModal(); draw(); input.focus(); };
+  opener.addEventListener('click', show);
+  input.addEventListener('input', () => { at = 0; draw(); });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (shown.length) { at = (at + (e.key === 'ArrowDown' ? 1 : -1) + shown.length) % shown.length; mark(); } }
+    if (e.key === 'Enter') { e.preventDefault(); run(at); }
+  });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  addEventListener('keydown', (e) => {
+    const typing = e.target.closest?.('input, textarea');
+    if ((e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) { e.preventDefault(); show(); }
+  });
+}
 
 /* ---------- the visitor's own trace, kept in memory only ---------- */
 {

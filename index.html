@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tushar Khanna, Python, AWS and GenAI engineer</title>
   <meta name="description" content="Tushar Khanna builds agentic GenAI systems and AWS backends in Python at TCS Digital. 3x AWS Certified, 2x Claude Certified, LeetCode Knight.">
-  <meta name="theme-color" content="#0f1f1d">
+  <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://tusharkhanna575.github.io/portfolio/">
   <meta property="og:type" content="website">
@@ -40,6 +40,7 @@
     <a href="#credentials">Credentials</a>
     <a href="#contact">Contact</a>
   </nav>
+  <button class="kbd" id="cmd-open" type="button" aria-label="Open command menu">Ctrl K</button>
   <a class="btn btn-small" href="https://drive.google.com/file/d/13JBjZ1LEUUA8TBFKQ_rrJKzQm2-5M9gp/view" target="_blank" rel="noopener">Resume</a>
 </header>
 
@@ -63,7 +64,7 @@
       <i style="--m:2">2021</i><i style="--m:14">2022</i><i style="--m:26">2023</i><i style="--m:38">2024</i><i style="--m:50">2025</i><i style="--m:62">2026</i>
     </div>
     <ol>
-      <li><a href="#education" class="edu" style="--s:0;--e:45"><b>B.Tech, Computer Science (AI/ML)</b><span><em class="in">3 yr 9 mo</em></span></a></li>
+      <li><a href="#education" class="edu" style="--s:0;--e:45"><b>B.Tech CSE (AI/ML)</b><span><em class="in">3 yr 9 mo</em></span></a></li>
       <li class="child"><a href="#recognition" class="prog" style="--s:18;--e:19"><b>Microsoft Engage mentee</b><span><em>May 2022</em></span></a></li>
       <li class="child"><a href="#gdsc" class="prog" style="--s:21;--e:41"><b>Google DSC, AI/ML Lead</b><span><em class="in">1 yr 8 mo</em></span></a></li>
       <li class="child"><a href="#creative" class="work" style="--s:35;--e:38"><b>Creative.ai, Python intern</b><span><em>3 mo</em></span></a></li>
@@ -77,27 +78,32 @@
 </section>
 
 <section class="fit" id="fit" data-span="Fit check">
-  <div class="wrap fit-grid">
-    <div>
-      <h2>Paste your job description. See what I can back up.</h2>
-      <p>Plain string matching against my resume, with the evidence next to every match and the gaps listed too. It runs in this tab, so your text is never sent anywhere.</p>
+  <div class="wrap">
+    <div class="fit-head">
+      <h2>Run your job description against me</h2>
+      <p>Plain string matching against my resume, with the evidence next to every pass and the gaps listed too. It runs in this tab, so your text is never sent anywhere.</p>
+    </div>
+    <div class="fit-grid">
       <form id="fit-form">
         <label for="jd">Job description</label>
-        <textarea id="jd" rows="9" placeholder="Paste the full text here"></textarea>
+        <textarea id="jd" placeholder="Paste the full text here"></textarea>
         <p class="actions">
-          <button class="btn btn-dark" type="submit">Check the fit</button>
-          <button class="btn btn-darkline" type="button" id="sample">Use a sample job</button>
+          <button class="btn" type="submit">Run check</button>
+          <button class="btn btn-line" type="button" id="sample">Use a sample job</button>
         </p>
       </form>
-    </div>
-    <div class="fit-out" id="fit-out" aria-live="polite">
-      <p class="fit-empty">Results show up here. I built a much bigger version of this idea, called <a href="#sudohire">sudohire</a>.</p>
+      <div>
+        <p class="fit-tab">Results</p>
+        <div class="fit-out" id="fit-out" aria-live="polite" tabindex="0">
+          <p class="fit-empty">Nothing has run yet. I built a much bigger version of this idea, called <a href="#sudohire">sudohire</a>.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="wrap" id="experience" data-span="Experience">
-  <h2>Experience</h2>
+  <h2><span class="p" aria-hidden="true">~/</span>experience</h2>
 
   <article class="job" id="tcs">
     <header>
@@ -154,7 +160,7 @@
 </section>
 
 <section class="wrap" id="projects" data-span="Projects">
-  <h2>Projects</h2>
+  <h2><span class="p" aria-hidden="true">~/</span>projects</h2>
 
   <article class="project" id="sudohire">
     <div class="project-head">
@@ -237,7 +243,7 @@
 </section>
 
 <section class="wrap" id="problems" data-span="Problem solving">
-  <h2>Problem solving</h2>
+  <h2><span class="p" aria-hidden="true">~/</span>problem-solving</h2>
   <div class="problems">
     <figure>
       <figcaption>LeetCode contest rating, July 2025 to December 2026. Knight badge, top 2% globally, 958 problems solved.</figcaption>
@@ -261,7 +267,7 @@
 </section>
 
 <section class="wrap" id="credentials" data-span="Credentials">
-  <h2>Credentials</h2>
+  <h2><span class="p" aria-hidden="true">~/</span>credentials</h2>
   <div class="cred">
     <div>
       <h3>Certifications</h3>
@@ -342,6 +348,11 @@
 </section>
 
 </main>
+
+<dialog class="cmd" id="cmd" aria-label="Command menu">
+  <input id="cmd-in" type="text" placeholder="Where to?" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-label="Search commands" autocomplete="off" spellcheck="false">
+  <ul id="cmd-list" role="listbox" aria-label="Commands"></ul>
+</dialog>
 <script src="script.js"></script>
 </body>
 </html>
